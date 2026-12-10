@@ -1,53 +1,288 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stanley - Garrafa Térmica | Frio por 24h, Quente por 12h</title>
-<meta name="description" content="Garrafa térmica Stanley conceito. Gelo por 24 horas, quente por 12 horas, aço inox, sem vazamento.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stanley Térmica | Gelo 24h, Café 12h</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f1417;color:#fff;line-height:1.6}
-header{padding:90px 20px 70px;text-align:center;background:linear-gradient(180deg,#1b6b4a,#0f1417)}
-h1{font-size:48px;margin:0 0 12px}h2{font-size:30px;border-bottom:3px solid #2ecc71;padding-bottom:10px}
-p{color:#cbd5d1}section{max-width:960px;margin:0 auto;padding:48px 20px}
-.btn{display:inline-block;background:#2ecc71;color:#06281a;padding:16px 32px;border-radius:999px;font-weight:bold;text-decoration:none;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#1a2226;border:1px solid #2a3a33;border-radius:16px;padding:24px}
-.price{font-size:36px;color:#2ecc71;font-weight:bold}
-.old{color:#888;text-decoration:line-through}
-footer{text-align:center;padding:32px;color:#888}
+  :root {
+    --bg: #070b07;
+    --surface: #0e1a0f;
+    --surface-2: #142416;
+    --green: #2d6a4f;
+    --green-hover: #1b4332;
+    --green-light: #52b788;
+    --text: #ffffff;
+    --muted: #a8b3a8;
+    --price-old: #8a8a8a;
+    --border: #2d6a4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 80px 0; }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+  }
+  .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Header / Nav */
+  header { position: sticky; top: 0; z-index: 100; background: rgba(7,11,7,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  header .container { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+  .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; color: var(--text); }
+  .logo span { color: var(--green-light); }
+  nav a { color: var(--muted); margin-left: 24px; font-size: 0.9rem; }
+  nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { position: relative; padding: 120px 0 100px; text-align: center; background: radial-gradient(1200px 600px at 50% -10%, rgba(45,106,79,0.12), transparent); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+  .hero p.sub { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
+  .price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 24px; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; }
+  .price-new { color: var(--text); }
+  .price-old { color: var(--price-old); text-decoration: line-through; font-size: 1.25rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; border: none; padding: 16px 32px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
+  .btn:hover { background: var(--green-hover); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(45,106,79,0.25); }
+  .btn:active { transform: translateY(0); }
+  .trust { display: flex; justify-content: center; gap: 30px; font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
+
+  /* Benefits */
+  .benefits { background: var(--surface); }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; text-align: center; margin-bottom: 12px; }
+  .section-desc { text-align: center; color: var(--muted); margin-bottom: 56px; font-size: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; }
+  .card .icon { font-size: 2.5rem; margin-bottom: 16px; display: inline-block; }
+  .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--green-light); }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Products */
+  .products { background: var(--bg); }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .product-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; text-align: center; position: relative; }
+  .product-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--text); }
+  .product-capacity { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; display: block; }
+  .product-price { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; }
+  .product-price small { font-size: 0.85rem; font-weight: 400; color: var(--price-old); text-decoration: line-through; margin-left: 6px; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; text-align: center; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .step-number { font-size: 3rem; font-weight: 900; color: var(--green); line-height: 1; }
+  .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 0.95rem; }
+
+  /* FAQ */
+  .faq { background: var(--surface); }
+  .faq-grid { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .faq-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+  .faq-question { padding: 20px 24px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); }
+  .faq-question:hover { background: var(--surface); }
+  .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; color: var(--muted); font-size: 0.95rem; }
+  .faq-answer.open { max-height: 200px; padding: 0 24px 20px; }
+  .faq-toggle { width: 24px; height: 24px; border: 1px solid var(--green); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+
+  /* Footer */
+  footer { background: var(--bg); border-top: 1px solid var(--border); padding: 56px 0 32px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  footer a { color: var(--green-light); }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    section { padding: 56px 0; }
+    header .container { flex-direction: column; gap: 12px; }
+    nav a { margin: 0 12px; }
+    .hero { padding: 90px 0 70px; }
+    .trust { flex-direction: column; gap: 8px; align-items: center; }
+  }
 </style>
 </head>
 <body>
+
 <header>
-<p>CONCEITO DE PÁGINA DE VENDAS - NÃO É LOJA OFICIAL</p>
-<h1>Stanley</h1>
-<p style="font-size:20px;color:#fff">Gelo por 24 horas. Quente por 12 horas. Zero vazamento.</p>
-<p>A garrafa térmica que acompanha você na academia, no trabalho e na viagem.</p>
-<a class="btn" href="#comprar">Quero a minha - R$ 199</a>
+  <div class="container">
+    <div class="logo">STANLEY<span>TÉRMICA</span></div>
+    <nav>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#produtos">Modelos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+  </div>
 </header>
-<section>
-<h2>Por que Stanley?</h2>
-<div class="grid">
-<div class="card"><h3>❄️ 24h gelada</h3><p>Isolamento a vácuo de parede dupla mantém o gelo por um dia inteiro.</p></div>
-<div class="card"><h3>🔥 12h quente</h3><p>Café e chá quentes do começo ao fim do dia.</p></div>
-<div class="card"><h3>💧 Sem vazamento</h3><p>Tampa rosqueável e vedação total. Pode jogar na mochila sem medo.</p></div>
-<div class="card"><h3>🛡️ Aço inox</h3><p>Resistente a queda, sem gosto de metal, fácil de lavar.</p></div>
-</div>
+
+<section class="hero reveal">
+  <div class="container">
+    <h1>Gelo por 24h. Café por 12h.</h1>
+    <p class="sub">Garrafa térmica Stanley em aço inoxidável. Sem vazamento, com alça e versões com canudo. Feita para quem vai à academia, trabalha e viaja pelo Brasil.</p>
+    <div class="price-row">
+      <span class="price-new">R$ 199</span>
+      <span class="price-old">de R$ 249</span>
+    </div>
+    <a href="#" class="btn">Comprar agora</a>
+    <div class="trust">
+      <span>✓ Frete grátis</span>
+      <span>✓ Garantia de 7 dias</span>
+    </div>
+    <p style="margin-top:12px;font-size:0.8rem;color:var(--muted);">Página de conceito demonstrativo. Não é uma loja oficial Stanley.</p>
+  </div>
 </section>
-<section id="comprar">
-<h2>Escolha a sua</h2>
-<div class="grid">
-<div class="card"><h3>Stanley Classic 1L</h3><p class="price">R$ 199</p><p class="old">R$ 249</p><p>Preta fosca, alça para carregar, boca larga.</p><a class="btn" href="#">Comprar agora</a></div>
-<div class="card"><h3>Stanley Quencher 1.18L</h3><p class="price">R$ 249</p><p class="old">R$ 299</p><p>Com canudo, cabe no porta-copo do carro.</p><a class="btn" href="#">Comprar agora</a></div>
-<div class="card"><h3>Stanley Go 710ml</h3><p class="price">R$ 179</p><p class="old">R$ 219</p><p>Compacta, para o dia a dia e a academia.</p><a class="btn" href="#">Comprar agora</a></div>
-</div>
-<p>Frete grátis para todo o Brasil. Garantia de 7 dias.</p>
+
+<section id="beneficios" class="benefits reveal">
+  <div class="container">
+    <h2 class="section-title">Por que escolher esta garrafa</h2>
+    <p class="section-desc">Tudo o que você precisa saber antes de comprar.</p>
+    <div class="grid-4">
+      <div class="card reveal">
+        <span class="icon">❄️</span>
+        <h3>24 horas gelado</h3>
+        <p>Gelo intacto por até um dia inteiro, mesmo sob o sol.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">☕</span>
+        <h3>12 horas quente</h3>
+        <p>Seu café ou chá mantido na temperatura certa por horas.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">🔒</span>
+        <h3>Sem vazamento</h3>
+        <p>Tampa com vedação segura para levar na mochila sem medo.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">🛡️</span>
+        <h3>Aço inoxidável</h3>
+        <p>Resistente a impactos, ferrugem e corrosão para uso diário.</p>
+      </div>
+    </div>
+  </div>
 </section>
-<section>
-<h2>Como funciona</h2>
-<p><strong>1.</strong> Escolha o modelo.<br><strong>2.</strong> Faça o pedido.<br><strong>3.</strong> Receba em casa e use todos os dias.</p>
+
+<section id="produtos" class="products reveal">
+  <div class="container">
+    <h2 class="section-title">Escolha o seu modelo</h2>
+    <p class="section-desc">Três tamanhos para diferentes rotinas.</p>
+    <div class="grid-3">
+      <div class="product-card reveal">
+        <h3>Classic 1L</h3>
+        <span class="product-capacity">1 litro</span>
+        <div class="product-price">R$ 199 <small>de R$ 249</small></div>
+        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
+      </div>
+      <div class="product-card reveal">
+        <h3>Quencher 1.18L</h3>
+        <span class="product-capacity">1,18 litro</span>
+        <div class="product-price">R$ 249</div>
+        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
+      </div>
+      <div class="product-card reveal">
+        <h3>Go 710ml</h3>
+        <span class="product-capacity">710 ml</span>
+        <div class="product-price">R$ 179</div>
+        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
+      </div>
+    </div>
+  </div>
 </section>
-<footer>Página conceito criada por Gustavo - AI Video Creator, para demonstração de criação de sites com IA. Stanley é marca registrada de seus proprietários.</footer>
+
+<section id="como-funciona" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-desc">Três passos para receber a sua garrafa.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3>Escolha o modelo</h3>
+        <p>Selecione o tamanho que combina com a sua rotina.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">2</div>
+        <h3>Finalize a compra</h3>
+        <p>Pague com frete grátis para todo o Brasil.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">3</div>
+        <h3>Receba em casa</h3>
+        <p>Garantia de 7 dias após o recebimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq reveal">
+  <div class="container">
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <p class="section-desc" style="margin-bottom: 32px;">Tire suas dúvidas antes de pedir.</p>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Esta é a loja oficial da Stanley?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          Não. Esta é uma página de conceito demonstrativo, não vinculada à marca Stanley ou a qualquer loja oficial.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>O frete é grátis para todo o Brasil?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          Sim. O frete é grátis para todas as regiões do país, com prazo de entrega variando de acordo com a sua localidade.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Qual é o prazo de garantia?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          Você tem 7 dias após o recebimento para solicitar troca ou devolução, caso o produto não esteja como esperado.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Página de conceito — não é uma loja oficial. Stanley é uma marca registrada de seus respectivos proprietários.</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const toggle = item.querySelector('.faq-toggle');
+      const isOpen = answer.classList.toggle('open');
+      toggle.textContent = isOpen ? '−' : '+';
+    });
+  });
+</script>
 </body>
 </html>
