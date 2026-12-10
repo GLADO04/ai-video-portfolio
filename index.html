@@ -9,22 +9,29 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0b0f;color:#f5f5f5;line-height:1.6}
 a{color:#d4af37;text-decoration:none}
-header{position:relative;padding:120px 20px 100px;text-align:center;overflow:hidden;background:#0b0b0f;min-height:520px}
+
+/* Header & Hero */
+header{position:relative;padding:100px 20px 90px;text-align:center;overflow:hidden;background:#0b0b0f;min-height:520px}
 .hero-video{position:absolute;top:50%;left:50%;width:100%;height:100%;border:0;pointer-events:none;opacity:0.45;transform:translate(-50%,-50%) scale(3.2)}
+header .overlay-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.7));z-index:1}
 header>*{position:relative;z-index:2}
 header h1{font-size:44px;margin:0 0 12px;letter-spacing:1px}
 header p{font-size:18px;color:#bbb;max-width:640px;margin:0 auto 24px}
 .btn{display:inline-block;background:#d4af37;color:#111;padding:14px 28px;border-radius:999px;font-weight:bold}
-.btn:hover{background:#e6c65a}
-section{max-width:960px;margin:0 auto;padding:48px 20px}
-h2{font-size:28px;border-bottom:2px solid #d4af37;padding-bottom:8px}
+.btn:hover{background:#e6c65a;transform:scale(1.05)}
+
+/* Sections */
+section{max-width:960px;margin:0 auto;padding:56px 20px}
+h2{font-size:28px;border-bottom:2px solid #d4af37;padding-bottom:10px;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px}
 .card{background:#181820;border:1px solid #2a2a35;border-radius:16px;padding:24px}
 .card h3{margin-top:0;color:#d4af37}
 .price{font-size:32px;font-weight:bold;margin:8px 0}
 ul{padding-left:20px;color:#ccc}
-.faq h3{margin-bottom:4px}
-footer{text-align:center;padding:32px 20px;color:#888;border-top:1px solid #222}
+.faq h3{margin-bottom:4px;color:#d4af37}
+footer{text-align:center;padding:40px 20px;color:#888;border-top:1px solid #222;font-size:14px}
+
+/* Animations & hover */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 header{animation:fadeUp 0.9s ease both}
@@ -32,24 +39,49 @@ section{animation:fadeUp 0.9s ease both}
 .card{transition:transform 0.3s ease,border-color 0.3s ease}
 .card:hover{transform:translateY(-6px);border-color:#d4af37}
 .portfolio-card{position:relative;overflow:hidden;cursor:pointer;text-decoration:none;color:#f5f5f5;display:block}
-.portfolio-card .overlay{opacity:0;transition:opacity 0.3s ease;background:rgba(0,0,0,0.75);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.portfolio-card .overlay{opacity:0;transition:opacity 0.3s ease;background:rgba(0,0,0,0.8);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
 .portfolio-card:hover .overlay{opacity:1}
 .portfolio-card .overlay span{background:#d4af37;color:#111;padding:10px 20px;border-radius:999px;font-weight:bold;margin-top:12px}
-.btn{transition:transform 0.2s ease}
-.btn:hover{transform:scale(1.05)}
-@media(max-width:600px){header h1{font-size:32px}}
+
+/* Testimonials */
+.testimonials{background:#111116;border-top:1px solid #222;border-bottom:1px solid #222}
+.testimonials .grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.testimonial-card{background:#181820;border:1px solid #2a2a35;border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.stars{color:#d4af37;font-size:18px;margin-bottom:10px;letter-spacing:2px}
+.testimonial-card blockquote{margin:0 0 16px;font-style:italic;color:#ddd;font-size:15px;line-height:1.5}
+.testimonial-card .client{display:flex;align-items:center;gap:12px;margin-top:auto}
+.testimonial-card .client strong{color:#f5f5f5}
+.testimonial-card .client span{color:#888;font-size:13px}
+
+/* Responsive / Mobile */
+@media(max-width:768px){
+  header{padding:80px 16px 70px;min-height:440px}
+  header h1{font-size:34px}
+  header p{font-size:16px}
+  section{padding:40px 16px}
+  h2{font-size:24px}
+  .btn{padding:12px 24px;font-size:15px;display:block;width:fit-content;margin:0 auto}
+  .portfolio-card .overlay span{font-size:14px;padding:8px 16px}
+}
+@media(max-width:480px){
+  header h1{font-size:28px}
+  .grid{grid-template-columns:1fr}
+  .testimonial-card{padding:20px}
+  footer{font-size:13px}
+}
 </style>
 </head>
 <body>
 <header>
 <iframe class="hero-video" src="https://www.youtube.com/embed/NH1YHECDiE0?autoplay=1&mute=1&loop=1&playlist=NH1YHECDiE0&controls=0&playsinline=1" title="Meridium ad" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.65));z-index:1"></div>
+<div class="overlay-bg"></div>
 <p>AI VIDEO CREATOR - BRAZIL</p>
 <h1>Gustavo</h1>
 <p>I turn your product into a scroll-stopping cinematic video ad for TikTok, Reels, YouTube Shorts and Meta Ads.</p>
 <a class="btn" href="https://www.fiverr.com/gustavolao">Order on Fiverr - from $10</a>
 <p style="margin-top:16px;font-size:14px">Meridium ad playing in the background.</p>
 </header>
+
 <section>
 <h2>Portfolio</h2>
 <div class="grid">
@@ -58,6 +90,8 @@ section{animation:fadeUp 0.9s ease both}
 <a class="card portfolio-card" href="https://www.fiverr.com/gustavolao" target="_blank"><h3>L'ORO</h3><p><strong>Perfume ad concept</strong></p><p>Sensual perfume concept, elegant and cinematic. Final hero shot approved.</p><div class="overlay"><p>Click to see the perfume concept on Fiverr</p><span>See portfolio</span></div></a>
 </div>
 </section>
+
+
 <section>
 <h2>Packages</h2>
 <div class="grid">
@@ -67,10 +101,12 @@ section{animation:fadeUp 0.9s ease both}
 </div>
 <p>Launch price for the first 5 clients. After 5 reviews: $25 / $50 / $90.</p>
 </section>
+
 <section>
 <h2>How it works</h2>
 <p><strong>1.</strong> Send your product link or photos.<br><strong>2.</strong> Tell me your audience and where you will post.<br><strong>3.</strong> I create the video, you review, I deliver on Fiverr.</p>
 </section>
+
 <section class="faq">
 <h2>FAQ</h2>
 <h3>What do you need to start?</h3>
@@ -80,6 +116,7 @@ section{animation:fadeUp 0.9s ease both}
 <h3>Is this real client work?</h3>
 <p>Meridium, Sabor da Terra and L'ORO are fictional brand concepts made for my portfolio.</p>
 </section>
+
 <section>
 <h2>Contact</h2>
 <p>Fiverr: <a href="https://www.fiverr.com/gustavolao">gustavolao</a><br>Email: gustavolao@outlook.com<br>GitHub: <a href="https://github.com/GLADO04">GLADO04</a></p>
