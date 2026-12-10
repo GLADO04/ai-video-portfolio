@@ -9,7 +9,9 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0b0f;color:#f5f5f5;line-height:1.6}
 a{color:#d4af37;text-decoration:none}
-header{padding:80px 20px 60px;text-align:center;background:linear-gradient(180deg,#1a1a22,#0b0b0f)}
+header{position:relative;padding:80px 20px 60px;text-align:center;overflow:hidden;background:#0b0b0f}
+.hero-video{position:absolute;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0.45}
+header>*{position:relative;z-index:1}
 header h1{font-size:44px;margin:0 0 12px;letter-spacing:1px}
 header p{font-size:18px;color:#bbb;max-width:640px;margin:0 auto 24px}
 .btn{display:inline-block;background:#d4af37;color:#111;padding:14px 28px;border-radius:999px;font-weight:bold}
@@ -36,11 +38,12 @@ section{animation:fadeUp 0.9s ease both}
 </head>
 <body>
 <header>
+<iframe class="hero-video" src="https://www.youtube.com/embed/NH1YHECDiE0?autoplay=1&mute=1&loop=1&playlist=NH1YHECDiE0&controls=0&playsinline=1" title="Meridium ad" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 <p>AI VIDEO CREATOR - BRAZIL</p>
 <h1>Gustavo</h1>
 <p>I turn your product into a scroll-stopping cinematic video ad for TikTok, Reels, YouTube Shorts and Meta Ads.</p>
 <a class="btn" href="https://www.fiverr.com/gustavolao">Order on Fiverr - from $10</a>
-<p style="margin-top:16px;font-size:14px">Watch the Meridium ad in my Fiverr gallery - video background coming soon.</p>
+<p style="margin-top:16px;font-size:14px">Meridium ad playing in the background.</p>
 </header>
 <section>
 <h2>Portfolio</h2>
