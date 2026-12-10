@@ -4,109 +4,440 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stanley Térmica | Gelo 24h, Café 12h</title>
+<meta name="description" content="Garrafa térmica Stanley em aço inoxidável. Gelo por 24h, café por 12h. Sem vazamento. Página de conceito demonstrativo.">
 <style>
   :root {
-    --bg: #070b07;
-    --surface: #0e1a0f;
-    --surface-2: #142416;
+    --bg: #08120b;
+    --surface: #0f1e14;
+    --surface-2: #162a1d;
     --green: #2d6a4f;
-    --green-hover: #1b4332;
     --green-light: #52b788;
+    --green-glow: rgba(45, 106, 79, 0.35);
+    --accent: #d4af37;
     --text: #ffffff;
     --muted: #a8b3a8;
     --price-old: #8a8a8a;
-    --border: #2d6a4f;
+    --border: rgba(82, 183, 136, 0.25);
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --radius: 20px;
+    --shadow: 0 20px 40px rgba(0,0,0,0.45);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+
   a { color: var(--green-light); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .container { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 80px 0; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Reveal on scroll */
   .reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: all 0.8s ease;
+    transition: opacity 0.8s ease, transform 0.8s ease;
   }
   .reveal.show {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Header / Nav */
-  header { position: sticky; top: 0; z-index: 100; background: rgba(7,11,7,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  header .container { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
-  .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; color: var(--text); }
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 18, 11, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .logo span { color: var(--green-light); }
-  nav a { color: var(--muted); margin-left: 24px; font-size: 0.9rem; }
+  nav { display: flex; gap: 30px; align-items: center; }
+  nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
   nav a:hover { color: var(--text); }
+  .nav-buy {
+    background: var(--green);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .nav-buy:hover { background: var(--green-light); }
 
   /* Hero */
-  .hero { position: relative; padding: 120px 0 100px; text-align: center; background: radial-gradient(1200px 600px at 50% -10%, rgba(45,106,79,0.12), transparent); }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-  .hero p.sub { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); max-width: 700px; margin: 0 auto 32px; }
-  .price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 24px; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; }
-  .price-new { color: var(--text); }
-  .price-old { color: var(--price-old); text-decoration: line-through; font-size: 1.25rem; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; border: none; padding: 16px 32px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
-  .btn:hover { background: var(--green-hover); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(45,106,79,0.25); }
-  .btn:active { transform: translateY(0); }
-  .trust { display: flex; justify-content: center; gap: 30px; font-size: 0.85rem; color: var(--muted); margin-top: 16px; }
+  .hero {
+    position: relative;
+    padding: 100px 0 140px;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(45,106,79,0.18), transparent),
+      radial-gradient(600px 400px at 20% 120%, rgba(82,183,136,0.08), transparent);
+  }
+  .hero .container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--green-light);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  .hero p.sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .price-new {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--text);
+  }
+  .price-old {
+    font-size: 1.25rem;
+    color: var(--price-old);
+    text-decoration: line-through;
+  }
+  .hero-trust {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--green), #1b4332);
+    color: #fff;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, filter 0.2s ease;
+    text-decoration: none;
+  }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-2px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .bottle-wrap {
+    position: relative;
+    width: 320px;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 6s ease-in-out infinite;
+  }
+  .bottle-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.6));
+    border-radius: 24px;
+  }
+  .hero-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(600px 400px at 50% 50%, var(--green-glow), transparent);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+    animation: pulse 8s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  /* Section headers */
+  .section-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .section-head p { color: var(--muted); font-size: 1rem; }
 
   /* Benefits */
   .benefits { background: var(--surface); }
-  .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; text-align: center; margin-bottom: 12px; }
-  .section-desc { text-align: center; color: var(--muted); margin-bottom: 56px; font-size: 1rem; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; text-align: center; }
-  .card .icon { font-size: 2.5rem; margin-bottom: 16px; display: inline-block; }
-  .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--green-light); }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card:hover { transform: translateY(-6px); border-color: var(--green-light); }
+  .card-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text); }
   .card p { color: var(--muted); font-size: 0.95rem; }
 
   /* Products */
   .products { background: var(--bg); }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-  .product-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; text-align: center; position: relative; }
-  .product-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--text); }
-  .product-capacity { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; display: block; }
-  .product-price { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; }
-  .product-price small { font-size: 0.85rem; font-weight: 400; color: var(--price-old); text-decoration: line-through; margin-left: 6px; }
+  .product-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-8px); border-color: var(--green-light); }
+  .product-photo {
+    height: 260px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .product-card:hover .product-photo img { transform: scale(1.08); }
+  .product-body { padding: 24px; text-align: center; }
+  .product-card h3 { font-size: 1.25rem; margin-bottom: 6px; color: var(--text); }
+  .product-cap { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+  .product-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+  .product-price small { font-size: 0.9rem; font-weight: 400; color: var(--price-old); text-decoration: line-through; }
+  .product-card .btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .product-card .btn:hover { background: var(--green-light); }
 
-  /* How it works */
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; text-align: center; }
-  .step { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .step-number { font-size: 3rem; font-weight: 900; color: var(--green); line-height: 1; }
-  .step h3 { font-size: 1.2rem; margin-bottom: 8px; }
-  .step p { color: var(--muted); font-size: 0.95rem; }
+  /* Lifestyle */
+  .lifestyle { background: var(--surface); overflow: hidden; }
+  .lifestyle .container { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+  .lifestyle-photo {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .lifestyle-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lifestyle-glow {
+    position: absolute; inset: -30%; background: var(--green-glow); border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.5;
+  }
+  .use-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px; }
+  .use-case {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .use-case h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--text); }
+  .use-case p { color: var(--muted); font-size: 0.95rem; }
 
   /* FAQ */
-  .faq { background: var(--surface); }
-  .faq-grid { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  .faq-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
-  .faq-question { padding: 20px 24px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); }
-  .faq-question:hover { background: var(--surface); }
-  .faq-answer { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; color: var(--muted); font-size: 0.95rem; }
-  .faq-answer.open { max-height: 200px; padding: 0 24px 20px; }
-  .faq-toggle { width: 24px; height: 24px; border: 1px solid var(--green); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+  .faq { background: var(--bg); }
+  .faq-grid { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface-2); }
+  .faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-question:hover { background: rgba(255,255,255,0.03); }
+  .faq-toggle { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--green-light); color: var(--green-light); font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .faq-answer {
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .faq-answer.open { padding: 0 24px 20px; max-height: 300px; }
+
+  /* Final buy */
+  .final-buy {
+    background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .final-buy h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 12px; }
+  .final-buy p.sub { color: var(--muted); margin-bottom: 24px; font-size: 1rem; }
+  .final-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+  .final-price-old { color: var(--price-old); font-size: 1.25rem; text-decoration: line-through; margin-left: 8px; }
+  .final-buy .btn-primary { margin-top: 12px; padding: 18px 40px; font-size: 1.1rem; }
+
+  /* Sticky buy button mobile */
+  .sticky-buy-mobile {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--green), #1b4332);
+    color: #fff;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .sticky-buy-mobile { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 90%; max-width: 340px; }
+  }
+  .sticky-buy-mobile:hover { filter: brightness(1.12); }
 
   /* Footer */
-  footer { background: var(--bg); border-top: 1px solid var(--border); padding: 56px 0 32px; text-align: center; color: var(--muted); font-size: 0.85rem; }
-  footer a { color: var(--green-light); }
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 48px 0 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
 
-  /* Mobile */
-  @media (max-width: 640px) {
-    section { padding: 56px 0; }
-    header .container { flex-direction: column; gap: 12px; }
-    nav a { margin: 0 12px; }
-    .hero { padding: 90px 0 70px; }
-    .trust { flex-direction: column; gap: 8px; align-items: center; }
+  /* Desktop layout */
+  @media (min-width: 768px) {
+    .hero .container { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .hero-text { text-align: left; }
+    .hero-text .price-row { justify-content: flex-start; }
+    .hero-text .hero-trust { justify-content: flex-start; }
+    .hero-text .btn-primary { justify-content: flex-start; }
+    .lifestyle .container { grid-template-columns: 1fr 1fr; }
+    .lifestyle-photo { height: 460px; }
+    .use-cases { grid-template-columns: repeat(3, 1fr); }
+    .nav-buy { display: inline-flex; }
+    .sticky-buy-mobile { display: none !important; }
   }
 </style>
 </head>
@@ -118,53 +449,68 @@
     <nav>
       <a href="#beneficios">Benefícios</a>
       <a href="#produtos">Modelos</a>
-      <a href="#como-funciona">Como funciona</a>
+      <a href="#uso">Uso</a>
       <a href="#faq">Perguntas</a>
+      <a href="#comprar" class="nav-buy">Comprar por R$ 199</a>
     </nav>
   </div>
 </header>
 
 <section class="hero reveal">
   <div class="container">
-    <h1>Gelo por 24h. Café por 12h.</h1>
-    <p class="sub">Garrafa térmica Stanley em aço inoxidável. Sem vazamento, com alça e versões com canudo. Feita para quem vai à academia, trabalha e viaja pelo Brasil.</p>
-    <div class="price-row">
-      <span class="price-new">R$ 199</span>
-      <span class="price-old">de R$ 249</span>
+    <div class="hero-text">
+      <div class="hero-badge">Conceito demonstrativo</div>
+      <h1>Gelo por 24h.<br>Café por 12h.</h1>
+      <p class="sub">Garrafa térmica Stanley em aço inoxidável, sem vazamento, para academia, trabalho e viagem</p>
+      <div class="price-row">
+        <span class="price-new">R$ 199</span>
+        <span class="price-old">de R$ 249</span>
+      </div>
+      <div class="hero-trust">
+        <span>✓ Frete grátis</span>
+        <span>✓ Garantia de 7 dias</span>
+      </div>
+      <a href="#comprar" class="btn-primary">Comprar agora</a>
     </div>
-    <a href="#" class="btn">Comprar agora</a>
-    <div class="trust">
-      <span>✓ Frete grátis</span>
-      <span>✓ Garantia de 7 dias</span>
+    <div class="hero-image">
+      <div class="hero-glow"></div>
+      <div class="bottle-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1602672688998-488025e366bf?q=80&w=1200&auto=format&fit=crop"
+          alt="Garrafa térmica Stanley de aço inoxidável ao lado de xícara de café"
+        >
+      </div>
     </div>
-    <p style="margin-top:12px;font-size:0.8rem;color:var(--muted);">Página de conceito demonstrativo. Não é uma loja oficial Stanley.</p>
   </div>
 </section>
 
 <section id="beneficios" class="benefits reveal">
   <div class="container">
-    <h2 class="section-title">Por que escolher esta garrafa</h2>
-    <p class="section-desc">Tudo o que você precisa saber antes de comprar.</p>
-    <div class="grid-4">
+    <div class="section-head">
+      <h2>Por que escolher esta garrafa</h2>
+      <p>Detalhes que fazem diferença no dia a dia.</p>
+    </div>
+    <div class="grid-3">
       <div class="card reveal">
-        <span class="icon">❄️</span>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1553063427-7f376f25e2e3?q=80&w=600&auto=format&fit=crop" alt="Gelo dentro de garrafa térmica">
+        </div>
         <h3>24 horas gelado</h3>
         <p>Gelo intacto por até um dia inteiro, mesmo sob o sol.</p>
       </div>
       <div class="card reveal">
-        <span class="icon">☕</span>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c698de44bb4?q=80&w=600&auto=format&fit=crop" alt="Xícara de café quente ao lado da garrafa">
+        </div>
         <h3>12 horas quente</h3>
         <p>Seu café ou chá mantido na temperatura certa por horas.</p>
       </div>
       <div class="card reveal">
-        <span class="icon">🔒</span>
+        <div class="card-photo">
+          <img src="https://images.unsplash.com/photo-1582214789137-86938ef6c08e?q=80&w=600&auto=format&fit=crop" alt="Tampa fechada da garrafa térmica sem vazamento">
+        </div>
         <h3>Sem vazamento</h3>
-        <p>Tampa com vedação segura para levar na mochila sem medo.</p>
-      </div>
-      <div class="card reveal">
-        <span class="icon">🛡️</span>
-        <h3>Aço inoxidável</h3>
-        <p>Resistente a impactos, ferrugem e corrosão para uso diário.</p>
+        <p>Vedação segura para levar na mochila sem medo de sujar.</p>
       </div>
     </div>
   </div>
@@ -172,50 +518,72 @@
 
 <section id="produtos" class="products reveal">
   <div class="container">
-    <h2 class="section-title">Escolha o seu modelo</h2>
-    <p class="section-desc">Três tamanhos para diferentes rotinas.</p>
+    <div class="section-head">
+      <h2>Escolha o seu modelo</h2>
+      <p>Três tamanhos para diferentes rotinas.</p>
+    </div>
     <div class="grid-3">
-      <div class="product-card reveal">
-        <h3>Classic 1L</h3>
-        <span class="product-capacity">1 litro</span>
-        <div class="product-price">R$ 199 <small>de R$ 249</small></div>
-        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
-      </div>
-      <div class="product-card reveal">
-        <h3>Quencher 1.18L</h3>
-        <span class="product-capacity">1,18 litro</span>
-        <div class="product-price">R$ 249</div>
-        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
-      </div>
-      <div class="product-card reveal">
-        <h3>Go 710ml</h3>
-        <span class="product-capacity">710 ml</span>
-        <div class="product-price">R$ 179</div>
-        <a href="#" class="btn" style="padding:12px 24px;font-size:0.9rem;">Comprar</a>
-      </div>
+      <article class="product-card reveal">
+        <div class="product-photo">
+          <img src="https://images.unsplash.com/photo-1602672688998-488025e366bf?q=80&w=800&auto=format&fit=crop" alt="Garrafa Classic Stanley 1 litro aço inoxidável">
+        </div>
+        <div class="product-body">
+          <h3>Classic 1L</h3>
+          <span class="product-cap">1 litro</span>
+          <div class="product-price">R$ 199 <small>de R$ 249</small></div>
+          <button class="btn" onclick="location.href='#comprar'">Comprar</button>
+        </div>
+      </article>
+      <article class="product-card reveal">
+        <div class="product-photo">
+          <img src="https://images.unsplash.com/photo-1582214789137-86938ef6c08e?q=80&w=800&auto=format&fit=crop" alt="Garrafa Quencher Stanley 1,18 litro com canudo">
+        </div>
+        <div class="product-body">
+          <h3>Quencher 1.18L</h3>
+          <span class="product-cap">1,18 litro</span>
+          <div class="product-price">R$ 249</div>
+          <button class="btn" onclick="location.href='#comprar'">Comprar</button>
+        </div>
+      </article>
+      <article class="product-card reveal">
+        <div class="product-photo">
+          <img src="https://images.unsplash.com/photo-1553063427-7f376f25e2e3?q=80&w=800&auto=format&fit=crop" alt="Garrafa Go Stanley 710 ml portátil">
+        </div>
+        <div class="product-body">
+          <h3>Go 710ml</h3>
+          <span class="product-cap">710 ml</span>
+          <div class="product-price">R$ 179</div>
+          <button class="btn" onclick="location.href='#comprar'">Comprar</button>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="como-funciona" class="reveal">
+<section id="uso" class="lifestyle reveal">
   <div class="container">
-    <h2 class="section-title">Como funciona</h2>
-    <p class="section-desc">Três passos para receber a sua garrafa.</p>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-number">1</div>
-        <h3>Escolha o modelo</h3>
-        <p>Selecione o tamanho que combina com a sua rotina.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-number">2</div>
-        <h3>Finalize a compra</h3>
-        <p>Pague com frete grátis para todo o Brasil.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-number">3</div>
-        <h3>Receba em casa</h3>
-        <p>Garantia de 7 dias após o recebimento.</p>
+    <div class="lifestyle-photo">
+      <div class="lifestyle-glow"></div>
+      <img
+        src="https://images.unsplash.com/photo-1526504610350-62cbf38a5b53?q=80&w=1200&auto=format&fit=crop"
+        alt="Pessoa caminhando na cidade com garrafa térmica na mão"
+      >
+    </div>
+    <div class="lifestyle-content">
+      <h2>Onde você leva a sua</h2>
+      <div class="use-cases">
+        <div class="use-case reveal">
+          <h3>Academia</h3>
+          <p>Água gelada durante o treino e depois.</p>
+        </div>
+        <div class="use-case reveal">
+          <h3>Trabalho</h3>
+          <p>Café quente na mesa por horas sem sair do lugar.</p>
+        </div>
+        <div class="use-case reveal">
+          <h3>Viagem</h3>
+          <p>Bebida na temperatura certa no caminho.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -223,37 +591,52 @@
 
 <section id="faq" class="faq reveal">
   <div class="container">
-    <h2 class="section-title">Perguntas frequentes</h2>
-    <p class="section-desc" style="margin-bottom: 32px;">Tire suas dúvidas antes de pedir.</p>
+    <div class="section-head">
+      <h2>Perguntas frequentes</h2>
+      <p>Tire suas dúvidas antes de pedir.</p>
+    </div>
     <div class="faq-grid">
       <div class="faq-item">
-        <div class="faq-question">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq1">
           <span>Esta é a loja oficial da Stanley?</span>
           <div class="faq-toggle">+</div>
-        </div>
-        <div class="faq-answer">
+        </button>
+        <div class="faq-answer" id="faq1" hidden>
           Não. Esta é uma página de conceito demonstrativo, não vinculada à marca Stanley ou a qualquer loja oficial.
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq2">
           <span>O frete é grátis para todo o Brasil?</span>
           <div class="faq-toggle">+</div>
-        </div>
-        <div class="faq-answer">
+        </button>
+        <div class="faq-answer" id="faq2" hidden>
           Sim. O frete é grátis para todas as regiões do país, com prazo de entrega variando de acordo com a sua localidade.
         </div>
       </div>
       <div class="faq-item">
-        <div class="faq-question">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq3">
           <span>Qual é o prazo de garantia?</span>
           <div class="faq-toggle">+</div>
-        </div>
-        <div class="faq-answer">
+        </button>
+        <div class="faq-answer" id="faq3" hidden>
           Você tem 7 dias após o recebimento para solicitar troca ou devolução, caso o produto não esteja como esperado.
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="comprar" class="final-buy reveal">
+  <div class="container">
+    <div class="countdown">Oferta termina em <span id="timer">24:00:00</span></div>
+    <h2>Leve a sua hoje</h2>
+    <p class="sub">Preço promocional por tempo limitado.</p>
+    <div style="font-size:2.5rem;font-weight:800;display:inline-block;margin-bottom:6px;">
+      R$ 199 <span style="font-size:1.25rem;font-weight:400;color:var(--price-old);text-decoration:line-through;margin-left:8px;">de R$ 249</span>
+    </div>
+    <a href="#" class="btn-primary">Comprar por R$ 199</a>
+    <p style="margin-top:14px;color:var(--muted);font-size:0.95rem;">Frete grátis • Garantia de 7 dias</p>
   </div>
 </section>
 
@@ -263,7 +646,10 @@
   </div>
 </footer>
 
+<button id="sticky-buy" class="sticky-buy-mobile">Comprar por R$ 199</button>
+
 <script>
+  /* Scroll reveal */
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -274,15 +660,60 @@
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+  /* FAQ accordion */
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {
-      const item = btn.parentElement;
-      const answer = item.querySelector('.faq-answer');
-      const toggle = item.querySelector('.faq-toggle');
-      const isOpen = answer.classList.toggle('open');
-      toggle.textContent = isOpen ? '−' : '+';
+      const id = btn.getAttribute('aria-controls');
+      const answer = document.getElementById(id);
+      const toggle = btn.querySelector('.faq-toggle');
+      const isOpen = answer.hasAttribute('open') || answer.classList.contains('open');
+
+      // close all
+      document.querySelectorAll('.faq-answer').forEach(a => {
+        a.removeAttribute('open');
+        a.classList.remove('open');
+        a.hidden = true;
+      });
+      document.querySelectorAll('.faq-toggle').forEach(t => { t.textContent = '+'; });
+      document.querySelectorAll('.faq-question').forEach(q => q.setAttribute('aria-expanded', 'false'));
+
+      if (!isOpen) {
+        answer.setAttribute('open', '');
+        answer.classList.add('open');
+        answer.hidden = false;
+        toggle.textContent = '−';
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
+
+  /* Countdown 24h */
+  const timerEl = document.getElementById('timer');
+  let seconds = 24 * 60 * 60;
+  function updateTimer() {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    timerEl.textContent =
+      String(h).padStart(2, '0') + ':' +
+      String(m).padStart(2, '0') + ':' +
+      String(s).padStart(2, '0');
+    seconds--;
+    if (seconds < 0) seconds = 24 * 60 * 60;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  /* Parallax hero */
+  const heroImage = document.querySelector('.hero-image');
+  if (heroImage) {
+    window.addEventListener('scroll', () => {
+      const scroll = window.pageYOffset;
+      if (scroll < window.innerHeight) {
+        heroImage.style.transform = `translateY(${scroll * 0.25}px)`;
+      }
+    });
+  }
 </script>
 </body>
 </html>
