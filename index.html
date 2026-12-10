@@ -31,6 +31,10 @@ header{animation:fadeUp 0.9s ease both}
 section{animation:fadeUp 0.9s ease both}
 .card{transition:transform 0.3s ease,border-color 0.3s ease}
 .card:hover{transform:translateY(-6px);border-color:#d4af37}
+.portfolio-card{position:relative;overflow:hidden;cursor:pointer;text-decoration:none;color:#f5f5f5;display:block}
+.portfolio-card .overlay{opacity:0;transition:opacity 0.3s ease;background:rgba(0,0,0,0.75);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.portfolio-card:hover .overlay{opacity:1}
+.portfolio-card .overlay span{background:#d4af37;color:#111;padding:10px 20px;border-radius:999px;font-weight:bold;margin-top:12px}
 .btn{transition:transform 0.2s ease}
 .btn:hover{transform:scale(1.05)}
 @media(max-width:600px){header h1{font-size:32px}}
@@ -48,9 +52,9 @@ section{animation:fadeUp 0.9s ease both}
 <section>
 <h2>Portfolio</h2>
 <div class="grid">
-<div class="card"><h3>Meridium</h3><p><strong>Luxury watch ad</strong></p><p>Amalfi Coast, Italy. One continuous cinematic take, face, body and watch together, camera turning to the sea.</p></div>
-<div class="card"><h3>Sabor da Terra</h3><p><strong>Coffee brand ad</strong></p><p>Rustic coffee ad with latte art, steam and warm golden light. Made to feel real, cozy and premium.</p></div>
-<div class="card"><h3>L'ORO</h3><p><strong>Perfume ad concept</strong></p><p>Sensual perfume concept, elegant and cinematic. Final hero shot approved.</p></div>
+<a class="card portfolio-card" href="https://youtube.com/shorts/NH1YHECDiE0" target="_blank"><h3>Meridium</h3><p><strong>Luxury watch ad</strong></p><p>Amalfi Coast, Italy. One continuous cinematic take, face, body and watch together, camera turning to the sea.</p><div class="overlay"><p>Click to watch the Meridium ad</p><span>Watch video</span></div></a>
+<a class="card portfolio-card" href="https://www.fiverr.com/gustavolao" target="_blank"><h3>Sabor da Terra</h3><p><strong>Coffee brand ad</strong></p><p>Rustic coffee ad with latte art, steam and warm golden light. Made to feel real, cozy and premium.</p><div class="overlay"><p>Click to see the full coffee ad on Fiverr</p><span>See portfolio</span></div></a>
+<a class="card portfolio-card" href="https://www.fiverr.com/gustavolao" target="_blank"><h3>L'ORO</h3><p><strong>Perfume ad concept</strong></p><p>Sensual perfume concept, elegant and cinematic. Final hero shot approved.</p><div class="overlay"><p>Click to see the perfume concept on Fiverr</p><span>See portfolio</span></div></a>
 </div>
 </section>
 <section>
